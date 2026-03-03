@@ -18,6 +18,7 @@ const safeHaptic = async (fn: () => Promise<void>) => {
 import { useNavigation } from '@react-navigation/native';
 import { useStore, AppState } from '@/store/useStore';
 import { HabitCategory } from '@/types';
+import { calculateTotalPieces } from '@/utils/puzzleLogic';
 
 export const ManifestationScreen = () => {
     const navigation = useNavigation();
@@ -53,6 +54,8 @@ export const ManifestationScreen = () => {
         if (!isPactSealed) return;
         safeHaptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
 
+        const totalPieces = calculateTotalPieces(days);
+
         const newHabit = {
             id: Date.now().toString(),
             title,
@@ -65,7 +68,7 @@ export const ManifestationScreen = () => {
             routineId: null,
             visionPrompt: title,
             duration: days,
-            totalPieces: 20, // Default puzzle size
+            totalPieces,
             completedPieces: 0,
             gridSize: 4, // 4x5 or similar
             createdAt: new Date().toISOString(),

@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Habit, UserState, Artifact, Routine, RoutineBlock, HabitCategory, Mood, DailyLog } from '../types';
 import { calculateXPForAction, calculateLevel } from '../utils/gamification';
-import { calculateDailyPieces, selectPiecesToUnlock } from '../utils/puzzleLogic';
+import { calculateDailyPieces, getPuzzleGridDimensions, selectPiecesToUnlock } from '../utils/puzzleLogic';
 import { generateJigsawGrid } from '../utils/jigsaw';
 
 // 3. Define Store Interface
@@ -145,8 +145,7 @@ export const useStore = create<AppState>()(
         );
 
         // Generate jigsaw grid for piece selection
-        const cols = Math.ceil(Math.sqrt(habit.totalPieces));
-        const rows = Math.ceil(habit.totalPieces / cols);
+        const { columns: cols, rows } = getPuzzleGridDimensions(habit.totalPieces);
         const piecesMetadata = generateJigsawGrid(cols, rows, 100, 100);
 
         // Select which pieces to unlock

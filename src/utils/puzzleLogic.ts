@@ -12,6 +12,20 @@ export const calculateTotalPieces = (durationInDays: number): number => {
     return 300;
 };
 
+export const getPuzzleGridDimensions = (totalPieces: number): { columns: number; rows: number } => {
+    const safeTotal = Math.max(1, Math.floor(totalPieces));
+
+    const squareRoot = Math.floor(Math.sqrt(safeTotal));
+    for (let rows = squareRoot; rows >= 1; rows--) {
+        if (safeTotal % rows === 0) {
+            const columns = safeTotal / rows;
+            return { columns, rows };
+        }
+    }
+
+    return { columns: safeTotal, rows: 1 };
+};
+
 /**
  * 2. Heartbeat Distribution: Calculate pieces for a specific day
  * Creates dopamine spikes instead of flat-line rewards.

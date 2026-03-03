@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Path, Defs, ClipPath, Image as SvgImage, LinearGradient as SvgLinearGradient, Stop, G } from 'react-native-svg';
 import { generateJigsawGrid } from '../utils/jigsaw';
+import { getPuzzleGridDimensions } from '../utils/puzzleLogic';
 import * as Haptics from 'expo-haptics';
 import { ZoomIn, ZoomOut, RotateCcw } from 'lucide-react-native';
 
@@ -50,8 +51,7 @@ export const PuzzleWorkspace: React.FC<PuzzleWorkspaceProps> = ({
     const contextY = useSharedValue(0);
 
     // Grid / piece calculation
-    const cols = Math.ceil(Math.sqrt(totalPieces));
-    const rows = Math.ceil(totalPieces / cols);
+    const { columns: cols, rows } = getPuzzleGridDimensions(totalPieces);
 
     const pieces = useMemo(() => {
         return generateJigsawGrid(cols, rows, BOARD_SIZE, BOARD_SIZE);
